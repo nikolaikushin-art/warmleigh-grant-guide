@@ -17,7 +17,7 @@ export function GrantPage() {
     ['grant-1', 'What the funding means', 'The July 2026 guidance sets two project-average cost caps of £16,600: one for energy-performance measures, one for low-carbon heating. They are averages across a council’s projects — never a personal entitlement or a cash payment.'],
     ['grant-2', 'Who decides', 'Participating local authorities and their appointed delivery partners assess each home, confirm eligibility and approve the package of work. WARMLEIGH is independent and awards nothing.'],
     ['grant-4', 'Until 31 March 2028', 'Local budgets vary and some councils may pause or run waiting lists before the delivery window closes. Early, well-prepared enquiries help.'],
-  ];
+  ] as [string, string, string][];
   return <>
     <section className="cine-hero"><img src={photo('grant-4')} alt="An English market town high street" /><div className="container cine-copy"><div className="eyebrow">The programme</div><h1>The Warm Homes:<br /><em>Local Grant.</em></h1><p>Government funding for assessed improvements in eligible homes across England.</p></div><div className="cine-figures"><div><strong>£16,600</strong><span>Energy-performance average</span></div><div><strong>£16,600</strong><span>Low-carbon heating average</span></div><div><strong>£36,000</strong><span>Usual income threshold</span></div></div></section>
     <section className="chapters container">{chapters.map(([img, h, t], i) => <article className="chapter" key={h}><div className="chapter-img">{P(img, h)}</div><div className="chapter-copy"><span className="chapter-no">Chapter {['I', 'II', 'III', 'IV'][i]}</span><h2>{h}</h2><p>{t}</p></div></article>)}</section>
