@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "d898d60a-1b99-4b51-a999-776f466ede15",
-  "project_id": "c6b7a456-d1e1-4c4c-a88a-4d392d491aef",
-  "url": "/__l5e/assets-v1/d898d60a-1b99-4b51-a999-776f466ede15/british-cotswold.jpg",
-  "r2_key": "a/v1/c6b7a456-d1e1-4c4c-a88a-4d392d491aef/d898d60a-1b99-4b51-a999-776f466ede15/british-cotswold.jpg",
-  "original_filename": "british-cotswold.jpg",
-  "size": 696244,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-24T17:03:29Z"
+  "created_at": "2026-11-24T17:03:29Z",
+  "original_filename": "british-cotswold.jpg",
+  "project_id": "9fe13284-4444-4823-91a8-4d8657a321b1",
+  "r2_key": "a/v1/9fe13284-4444-4823-91a8-4d8657a321b1/d898d60a-1b99-4b51-a999-776f466ede15/british-cotswold.jpg",
+  "size": 696244,
+  "url": "/__l5e/assets-v1/d898d60a-1b99-4b51-a999-776f466ede15/british-cotswold.jpg",
+  "version": 1
 }
