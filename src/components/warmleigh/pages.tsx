@@ -16,12 +16,12 @@ export function GrantPage() {
     ['grant-consultation', 'Who the scheme is for', 'Privately owned homes in England, ordinarily rated EPC D to G, where gross household income is £36,000 or less — or where another published pathway applies, such as an eligible postcode area or a qualifying means-tested benefit.'],
     ['grant-paperwork', 'What the funding allocations mean', 'Published July 2026 GOV.UK guidance sets two project-average cost caps of £16,600: one for energy-performance measures and one for low-carbon heating. They operate as averages across a local authority’s programme — never as a personal entitlement or a direct cash payment.'],
     ['grant-surveyor', 'Who assesses and approves', 'Participating local authorities and their appointed delivery partners carry out the technical retrofit assessment, confirm household eligibility and authorise the final schedule of works. WARMLEIGH acts solely as an independent adviser and awards no funding.'],
-    ['home-georgian-bath', 'Delivery window to 31 March 2028', 'Council allocations vary across England and some local authorities operate waiting lists or pause applications before the published close. Preparing accurate property details early avoids avoidable delay.'],
+    ['grant-delivery-window', 'Delivery window to 31 March 2028', 'Council allocations vary across England and some local authorities operate waiting lists or pause applications before the published close. Preparing accurate property details early avoids avoidable delay.'],
   ] as [string, string, string][];
   return <>
     <section className="cine-hero"><img src={photo('grant-market-town')} alt="Traditional English market town high street of brick and stone townhouses" /><div className="container cine-copy"><div className="eyebrow">The programme</div><h1>The Warm Homes:<br /><em>Local Grant.</em></h1><p>Government-backed funding for assessed fabric and heating improvements in eligible English homes.</p></div><div className="cine-figures"><div><strong>£16,600</strong><span>Energy-performance average cap</span></div><div><strong>£16,600</strong><span>Low-carbon heating average cap</span></div><div><strong>£36,000</strong><span>Usual gross income threshold</span></div></div></section>
     <section className="chapters container">{chapters.map(([img, h, t], i) => <article className="chapter" key={h}><div className="chapter-img">{P(img, h)}</div><div className="chapter-copy"><span className="chapter-no">Chapter {['I', 'II', 'III', 'IV'][i]}</span><h2>{h}</h2><p>{t}</p></div></article>)}</section>
-    <section className="grant-strip">{[['home-yorkshire-terrace', 'Yorkshire stone terraced houses'], ['home-mews-london', 'London painted brick mews street'], ['home-farmhouse-borders', 'English stone farmhouse with slate roof'], ['home-sitting-fire', 'Warm Georgian sitting room with cast-iron radiator']].map(([n, alt]) => P(n!, alt!, '', n))}</section>
+    <section className="grant-strip">{[['grant-strip-1', 'Kentish red-brick Victorian terraced houses with slate roofs'], ['grant-strip-2', 'Traditional Cotswold honey-stone English cottage'], ['grant-strip-3', 'Restored Victorian bay-fronted semi-detached English house'], ['grant-strip-4', 'Warm English period hallway with timber floorboards and cast-iron radiator']].map(([n, alt]) => P(n!, alt!, '', n))}</section>
     <section className="section"><div className="container narrow"><h2>Questions households ask.</h2><Faqs /><Sources /></div></section>
     <FinalCta />
   </>;
@@ -30,7 +30,7 @@ export function GrantPage() {
 /* HOME IMPROVEMENTS INDEX — institutional catalogue with dedicated photography per measure */
 export function ImprovementsIndex() {
   return <>
-    <section className="mag-hero"><div className="mag-hero-copy container"><div className="eyebrow">Building fabric &amp; systems</div><h1>Thirteen measured ways to a warmer home.</h1><p>Every improvement begins with the construction in front of us — its masonry, roof structure, ventilation and heating demand.</p></div><div className="mag-hero-row">{[['about-craft', 'Traditional British clay tile, Welsh slate, brick, wood fibre and lime plaster samples'], ['imp-roof-insulation-0', 'English pitched clay-tile and Welsh slate roofscape'], ['imp-wall-insulation-0', 'Traditional Flemish-bond red brick masonry'], ['imp-solar-panels-0', 'Flush solar panels on a Welsh slate roof']].map(([n, alt]) => P(n!, alt!, '', n))}</div></section>
+    <section className="mag-hero"><div className="mag-hero-copy container"><div className="eyebrow">Building fabric &amp; systems</div><h1>Thirteen measured ways to a warmer home.</h1><p>Every improvement begins with the construction in front of us — its masonry, roof structure, ventilation and heating demand.</p></div><div className="mag-hero-row">{[['imp-hero-1', 'Traditional British clay roof tile, Welsh slate, wood-fibre insulation and lime plaster samples'], ['imp-hero-2', 'Pitched English clay-tile and Welsh slate rooftops in morning mist'], ['imp-hero-3', 'Traditional English Flemish-bond handmade red brickwork with lime mortar'], ['imp-hero-4', 'Spotless English utility room with lagged copper heating pipework and insulated cylinder']].map(([n, alt]) => P(n!, alt!, '', n))}</div></section>
     <section className="mag-list container">{improvements.map((i, idx) => <Link key={i.slug} to="/home-improvements/$slug" params={{ slug: i.slug }} className={`mag-row ${idx % 2 ? 'flip' : ''}`}><div className="mag-row-img">{P(`imp-${i.slug}-0`, i.title)}</div><div className="mag-row-copy"><span className="mag-no">{String(idx + 1).padStart(2, '0')}</span><div className="card-kicker">{i.category}</div><h2>{i.title}</h2><p>{i.intro}</p><span className="text-link">Read the guide <ArrowRight size={14} /></span></div></Link>)}</section>
     <FinalCta />
   </>;
@@ -53,7 +53,16 @@ export function ImprovementDetail({ slug }: { slug: string }) {
         </div>
         <aside className="detail-aside">
           <figure className="aside-plate">{P(`imp-${i.slug}-1`, `${i.title} technical detail`)}<figcaption>Technical detail — {i.title}</figcaption></figure>
-          <figure className="aside-plate">{P('about-craft', 'Traditional British building fabric and insulation materials')}<figcaption>Specified with respect for original British building fabric</figcaption></figure>
+          <div className="aside-spec">
+            <div className="card-kicker">Scheme specification</div>
+            <h3>{i.title}</h3>
+            <dl>
+              <div><dt>Discipline</dt><dd>{i.category}</dd></div>
+              <div><dt>Delivery framework</dt><dd>PAS 2035 / TrustMark{i.category !== 'Insulation' ? ' & MCS' : ''}</dd></div>
+              <div><dt>Prerequisite</dt><dd>Qualified local authority retrofit assessment</dd></div>
+            </dl>
+            <Link to="/the-grant" className="text-link">Read the Warm Homes: Local Grant briefing <ArrowRight size={13} /></Link>
+          </div>
         </aside>
       </div>
     </section>
@@ -63,12 +72,12 @@ export function ImprovementDetail({ slug }: { slug: string }) {
 
 /* ELIGIBILITY — split screen: checker + calm architectural plates */
 export function EligibilityPage() {
-  return <section className="split-screen"><div className="split-form"><div className="eyebrow">Preliminary check</div><h1>Could your home qualify?</h1><p className="lead">Answer a handful of straightforward questions about your property and household. This check provides independent guidance only — formal decisions rest with your local authority.</p><EligibilityChecker /></div><div className="split-photos">{[['elig-doorway', 'Georgian townhouse front door painted deep burgundy'], ['grant-consultation', 'Home energy consultation at an oak table'], ['home-georgian-bath', 'Georgian Bath stone crescent']].map(([n, alt]) => P(n!, alt!, '', n))}</div></section>;
+  return <section className="split-screen"><div className="split-form"><div className="eyebrow">Preliminary check</div><h1>Could your home qualify?</h1><p className="lead">Answer a handful of straightforward questions about your property and household. This check provides independent guidance only — formal decisions rest with your local authority.</p><EligibilityChecker /></div><div className="split-photos">{[['elig-doorway', 'Georgian townhouse front door painted deep burgundy'], ['elig-epc-study', 'Homeowner reviewing Energy Performance Certificate records beside a Georgian sash window'], ['elig-english-lane', 'Quiet English residential street of Victorian and Edwardian red-brick houses']].map(([n, alt]) => P(n!, alt!, '', n))}</div></section>;
 }
 
 /* HOW IT WORKS — documentary five-stage timeline */
 export function HowPage() {
-  const stagePhotos = ['how-0', 'how-1', 'grant-surveyor', 'how-2', 'how-3'];
+  const stagePhotos = ['how-0', 'how-1', 'how-stage-assessment', 'how-2', 'how-3'];
   return <>
     <section className="how-hero"><div className="container"><div className="eyebrow">The process</div><h1>From initial enquiry<br />to a warmer winter.</h1></div>{P('how-4', 'Warm British Victorian sitting room at dusk with rain against the sash window', 'how-hero-img')}</section>
     <section className="timeline container">{stages.map((s, i) => <div className={`tl-step ${i % 2 ? 'flip' : ''}`} key={s.title}><div className="tl-img">{P(stagePhotos[i]!, s.title)}</div><div className="tl-dot">{i + 1}</div><div className="tl-copy"><span className="process-owner">{s.owner}</span><h2>{s.title}</h2><p>{s.text}</p></div></div>)}</section>
@@ -92,7 +101,7 @@ export function AboutPage() {
           <figure>{P('about-library', 'Bound building-fabric reference volumes and elevations on an oak desk')}<figcaption>Building-fabric research &amp; conservation standards</figcaption></figure>
           <figure>{P('about-craft', 'Traditional clay tile, Welsh slate, brick, wood-fibre insulation and lime plaster')}<figcaption>Respect for traditional British materials</figcaption></figure>
           <figure>{P('about-street', 'Historic English cathedral-city Georgian street in morning light')}<figcaption>Working across English local authority areas</figcaption></figure>
-          <figure>{P('grant-consultation', 'Advisory consultation at an English oak table')}<figcaption>Clear, unhurried guidance for every household</figcaption></figure>
+          <figure>{P('about-adviser', 'Senior British building adviser reviewing elevation drawings in a walnut-panelled study')}<figcaption>Clear, unhurried guidance for every household</figcaption></figure>
         </div>
       </div>
     </section>
@@ -104,7 +113,7 @@ export function AboutPage() {
 /* RESOURCES — featured cover story + institutional photo journal */
 export function ResourcesPage() {
   const [first, ...rest] = articles;
-  const articlePhotos = ['res-1', 'res-2', 'imp-loft-insulation-0', 'imp-cavity-wall-insulation-0', 'imp-heat-pumps-0', 'imp-solar-panels-1', 'imp-underfloor-insulation-0', 'imp-heating-improvements-0', 'about-street'];
+  const articlePhotos = ['res-1', 'res-2', 'res-roof', 'res-solar', 'res-battery', 'res-heatpump', 'res-retrofit', 'res-efficiency', 'res-grant-qa'];
   return <>
     <section className="journal-cover"><img src={photo('res-0')} alt="Tall Georgian bay window overlooking a misty English walled garden" /><div className="journal-cover-copy"><div className="eyebrow">The WARMLEIGH Journal</div><h1>{first!.title}</h1><p>{first!.summary}</p>{first!.sections.map(([h, t]) => <p key={h}><strong>{h}.</strong> {t}</p>)}</div></section>
     <section className="journal container">{rest.map((a, i) => <article key={a.slug} className={`j-item j-${i % 5}`}>{P(articlePhotos[i % articlePhotos.length]!, a.title)}<div className="card-kicker">{a.category}</div><h2>{a.title}</h2><p>{a.summary}</p><details><summary className="text-link">Read note</summary>{a.sections.map(([h, t]) => <p key={h}><strong>{h}.</strong> {t}</p>)}</details></article>)}</section>
@@ -114,5 +123,5 @@ export function ResourcesPage() {
 
 /* CONTACT — correspondence desk + calm British letter-style enquiry */
 export function ContactPage() {
-  return <section className="letter"><div className="letter-photo"><img src={photo('contact-desk')} alt="Georgian correspondence desk with cream stationery and brass desk lamp" /><div className="letter-card"><span>Write to the practice</span><a href="mailto:info@warmleigh.co.uk">info@warmleigh.co.uk</a><small>Personal replies within two working days</small></div></div><div className="letter-form"><div className="eyebrow">Correspondence</div><h1>Dear WARMLEIGH,</h1><p className="lead">Tell us briefly about your property and what you would like to understand. Every enquiry is read personally.</p><EnquiryForm /><div className="letter-thumbs">{P('about-office', 'WARMLEIGH Georgian townhouse advisory office')}{P('about-library', 'Building-fabric reference library')}</div></div></section>;
+  return <section className="letter"><div className="letter-photo"><img src={photo('contact-desk')} alt="Georgian correspondence desk with cream stationery and brass desk lamp" /><div className="letter-card"><span>Write to the practice</span><a href="mailto:info@warmleigh.co.uk">info@warmleigh.co.uk</a><small>Personal replies within two working days</small></div></div><div className="letter-form"><div className="eyebrow">Correspondence</div><h1>Dear WARMLEIGH,</h1><p className="lead">Tell us briefly about your property and what you would like to understand. Every enquiry is read personally.</p><EnquiryForm /><div className="letter-thumbs">{P('contact-entrance', 'Georgian townhouse burgundy front door with brass letterbox and stone portico')}{P('contact-study', 'Quiet Georgian reception room with framed architectural prints and sash window')}</div></div></section>;
 }

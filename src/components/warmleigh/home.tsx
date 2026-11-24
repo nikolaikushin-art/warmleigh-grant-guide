@@ -5,13 +5,12 @@ import home from '@/assets/home.asset.json';
 import victorian from '@/assets/victorian.asset.json';
 import semi from '@/assets/semi.asset.json';
 import { photo } from '@/lib/gallery';
-import { stages } from '@/lib/warmleigh-content';
 import { FinalCta } from './site-shell';
 
 const coreMeasures = [
-  { slug: 'loft-insulation', title: 'Building Fabric & Insulation', kicker: 'Roofs, walls & floors', text: 'Retain warmth properly with breathable insulation specified for traditional British masonry, lofts and suspended timber floors.', image: photo('imp-loft-insulation-0'), alt: 'Mineral-wool loft insulation fitted cleanly between British timber roof joists' },
-  { slug: 'solar-panels', title: 'Solar & Battery Storage', kicker: 'Domestic generation', text: 'Consider discreet, slate-integrated solar PV and home battery storage as part of a balanced, long-term energy plan.', image: photo('imp-solar-panels-0'), alt: 'Flush matte-black solar photovoltaic panels set into a traditional Welsh slate roof' },
-  { slug: 'heat-pumps', title: 'Heating & Heat Pumps', kicker: 'Low-carbon warmth', text: 'Understand air-source heat pumps, radiator sizing and heating controls matched to how your house holds heat.', image: photo('imp-heat-pumps-0'), alt: 'Discreet matte-charcoal air-source heat pump beside an English red-brick garden wall' },
+  { slug: 'loft-insulation', title: 'Building Fabric & Insulation', kicker: 'Roofs, walls & floors', text: 'Retain warmth properly with breathable insulation specified for traditional British masonry, lofts and suspended timber floors.', image: photo('home-measure-fabric'), alt: 'Breathable mineral-wool and wood-fibre loft insulation laid between aged English oak joists' },
+  { slug: 'solar-panels', title: 'Solar & Battery Storage', kicker: 'Domestic generation', text: 'Consider discreet, slate-integrated solar PV and home battery storage as part of a balanced, long-term energy plan.', image: photo('home-measure-solar'), alt: 'Traditional English stone and slate house with flush matte-black in-roof solar panels' },
+  { slug: 'heat-pumps', title: 'Heating & Heat Pumps', kicker: 'Low-carbon warmth', text: 'Understand air-source heat pumps, radiator sizing and heating controls matched to how your house holds heat.', image: photo('home-measure-heating'), alt: 'Discreet matte-charcoal air-source heat pump on York stone beside an English brick garden wall' },
 ];
 
 const housingPlates = [
@@ -21,6 +20,12 @@ const housingPlates = [
   { src: photo('home-yorkshire-terrace'), title: 'Northern Stone Terraces', place: 'Yorkshire & Lancashire', note: 'Thick rubble-stone walls requiring vapour-open fabric upgrades.' },
   { src: photo('home-mews-london'), title: 'Period Mews & Cottages', place: 'Kensington & Market Towns', note: 'Compact roof voids, careful ventilation and bespoke radiator balancing.' },
   { src: photo('home-farmhouse-borders'), title: 'Rural Stone Farmhouses', place: 'Northumberland & the Borders', note: 'Off-gas heating transitions, air-source heat pumps and whole-house fabric.' },
+];
+
+const advisorySequence = [
+  { stage: 'Stage I', owner: 'WARMLEIGH', title: 'Preliminary Review', text: 'We review your property’s construction, EPC record and household circumstances against published Warm Homes: Local Grant criteria, setting out plainly what needs confirming.', image: photo('home-stage-review'), alt: 'Home energy advisory consultation with property plans at an English oak table' },
+  { stage: 'Stage II', owner: 'Local authority / partner', title: 'Qualified Retrofit Survey', text: 'Your participating local authority or appointed delivery partner arranges a technical PAS 2035 assessment to inspect building fabric, ventilation, heat loss and scheme eligibility.', image: photo('home-stage-survey'), alt: 'Accredited retrofit assessor measuring a Victorian timber sash window reveal with a laser measure' },
+  { stage: 'Stage III', owner: 'Accredited installers', title: 'Installation & Handover', text: 'TrustMark and MCS-accredited installers carry out the approved schedule of works with formal commissioning, compliance checks and clear operating guidance.', image: photo('home-sitting-fire'), alt: 'Warm Georgian sitting room with cast-iron radiator beneath a sash window in soft winter light' },
 ];
 
 export function HomePage() {
@@ -103,8 +108,8 @@ export function HomePage() {
           <Link to="/the-grant" className="text-link mt-4">Read the full grant briefing <ArrowRight size={15} /></Link>
         </div>
         <div className="grant-ledger-media">
-          <figure className="ledger-plate-main"><img src={photo('grant-surveyor')} alt="Chartered surveyor inspecting an English red-brick house with a thermal camera" loading="lazy" /><figcaption>Technical retrofit survey &amp; thermal inspection</figcaption></figure>
-          <figure className="ledger-plate-sub"><img src={photo('grant-paperwork')} alt="Architectural house elevations and assessment dossier on a walnut desk" loading="lazy" /><figcaption>Structured council submission &amp; fabric record</figcaption></figure>
+          <figure className="ledger-plate-main"><img src={photo('home-ledger-survey')} alt="Chartered building surveyor holding a thermal imaging tablet outside an Edwardian red-brick English house" loading="lazy" /><figcaption>Technical retrofit survey &amp; thermal inspection</figcaption></figure>
+          <figure className="ledger-plate-sub"><img src={photo('home-ledger-dossier')} alt="Cream linen property retrofit dossier, house elevation drawings and brass scale ruler on a walnut desk" loading="lazy" /><figcaption>Structured council submission &amp; fabric record</figcaption></figure>
         </div>
       </div>
     </section>
@@ -133,28 +138,27 @@ export function HomePage() {
       </div>
     </section>
 
-    <section className="advisory-band">
-      <div className="container advisory-grid">
-        <div className="advisory-media">
-          <img src={photo('home-sitting-fire')} alt="Warm Georgian sitting room with cast-iron radiator and sash windows" loading="lazy" />
-          <img src={photo('home-kitchen-warm')} alt="Traditional British country kitchen in natural daylight" loading="lazy" />
+    <section className="advisory-triptych">
+      <div className="container">
+        <div className="section-top">
+          <div>
+            <div className="eyebrow">How the practice works</div>
+            <h2>Measured conduct from enquiry to handover.</h2>
+          </div>
+          <Link to="/how-it-works" className="text-link">Read the full five-stage pathway <ArrowRight size={15} /></Link>
         </div>
-        <div className="advisory-copy">
-          <div className="eyebrow">How the process unfolds</div>
-          <h2>Five measured stages from enquiry to handover.</h2>
-          <p className="advisory-lead">We keep the boundary clear throughout: WARMLEIGH advises and prepares; your local authority and accredited TrustMark installers assess, approve and carry out the work.</p>
-          <ol className="advisory-steps">
-            {stages.map((s, i) => (
-              <li key={s.title}>
-                <span className="step-num">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <div className="step-head"><strong>{s.title}</strong><span>{s.owner}</span></div>
-                  <p>{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <Link to="/how-it-works" className="text-link">View the full process <ArrowRight size={15} /></Link>
+        <p className="triptych-lead">We keep the boundary clear throughout: WARMLEIGH advises and prepares; your local authority and accredited TrustMark installers assess, approve and carry out the work.</p>
+        <div className="triptych-grid">
+          {advisorySequence.map((item) => (
+            <article className="triptych-plate" key={item.stage}>
+              <div className="triptych-img"><img src={item.image} alt={item.alt} loading="lazy" /></div>
+              <div className="triptych-body">
+                <div className="triptych-head"><span>{item.stage}</span><span>{item.owner}</span></div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
