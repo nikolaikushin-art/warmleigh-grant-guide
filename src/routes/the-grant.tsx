@@ -1,8 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { pageHead, improvements, articles, stages } from '@/lib/warmleigh-content';
-import { PageHeading, Faqs, Sources, AdvisorySidebar } from '@/components/warmleigh/shared';
-import { EnquiryForm } from '@/components/warmleigh/enquiry-form';
-import { EligibilityChecker } from '@/components/warmleigh/eligibility-checker';
-import { FinalCta } from '@/components/warmleigh/site-shell';
-void improvements;void articles;void stages;void Faqs;void Sources;void AdvisorySidebar;void EnquiryForm;void EligibilityChecker;void FinalCta;void Link;
-export const Route=createFileRoute('/the-grant')({head:()=>pageHead('The Warm Homes: Local Grant','A clear guide to the Warm Homes: Local Grant, its criteria and how local authorities deliver it.'),component:()=><><PageHeading eyebrow="The programme" title="The Warm Homes: Local Grant." description="Government funding for assessed energy improvements in eligible privately owned homes in England, delivered by participating local authorities."/><section className="section"><div className="container content-layout"><div className="prose"><h2>Who it is for</h2><p>Privately owned homes in England, normally rated EPC D to G, where gross household income is £36,000 or less, or where another published route applies such as eligible postcodes or means-tested benefits.</p><h2>Understanding the funding</h2><p>The July 2026 guidance sets two project-average cost caps of £16,600: one for energy-performance measures and one for low-carbon heating. These are not personal entitlements or cash payments.</p><div className="notice">WARMLEIGH is independent and does not award grants. Your local authority confirms eligibility and the approved work.</div><h2>Common questions</h2><Faqs/><Sources/></div><AdvisorySidebar/></div></section><FinalCta/></>});
+import { createFileRoute } from '@tanstack/react-router';
+import { pageHead } from '@/lib/warmleigh-content';
+import { GrantPage } from '@/components/warmleigh/pages';
+export const Route=createFileRoute('/the-grant')({head:()=>pageHead('The Warm Homes: Local Grant','A clear guide to the Warm Homes: Local Grant, its criteria and how local authorities deliver it.'),component:GrantPage});
