@@ -10,33 +10,193 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as EligibilityRouteImport } from './routes/eligibility'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TheGrantRouteImport } from './routes/the-grant'
+import { Route as HomeImprovementsIndexRouteImport } from './routes/home-improvements/index'
+import { Route as HomeImprovementsSlugRouteImport } from './routes/home-improvements/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EligibilityRoute = EligibilityRouteImport.update({
+  id: '/eligibility',
+  path: '/eligibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TheGrantRoute = TheGrantRouteImport.update({
+  id: '/the-grant',
+  path: '/the-grant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeImprovementsIndexRoute = HomeImprovementsIndexRouteImport.update({
+  id: '/home-improvements/',
+  path: '/home-improvements/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeImprovementsSlugRoute = HomeImprovementsSlugRouteImport.update({
+  id: '/home-improvements/$slug',
+  path: '/home-improvements/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/eligibility': typeof EligibilityRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
+  '/terms': typeof TermsRoute
+  '/the-grant': typeof TheGrantRoute
+  '/home-improvements/$slug': typeof HomeImprovementsSlugRoute
+  '/home-improvements/': typeof HomeImprovementsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/eligibility': typeof EligibilityRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
+  '/terms': typeof TermsRoute
+  '/the-grant': typeof TheGrantRoute
+  '/home-improvements/$slug': typeof HomeImprovementsSlugRoute
+  '/home-improvements': typeof HomeImprovementsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/eligibility': typeof EligibilityRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
+  '/terms': typeof TermsRoute
+  '/the-grant': typeof TheGrantRoute
+  '/home-improvements/$slug': typeof HomeImprovementsSlugRoute
+  '/home-improvements/': typeof HomeImprovementsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/auth'
+    | '/contact'
+    | '/cookies'
+    | '/eligibility'
+    | '/how-it-works'
+    | '/privacy'
+    | '/resources'
+    | '/terms'
+    | '/the-grant'
+    | '/home-improvements/$slug'
+    | '/home-improvements/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/auth'
+    | '/contact'
+    | '/cookies'
+    | '/eligibility'
+    | '/how-it-works'
+    | '/privacy'
+    | '/resources'
+    | '/terms'
+    | '/the-grant'
+    | '/home-improvements/$slug'
+    | '/home-improvements'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/auth'
+    | '/contact'
+    | '/cookies'
+    | '/eligibility'
+    | '/how-it-works'
+    | '/privacy'
+    | '/resources'
+    | '/terms'
+    | '/the-grant'
+    | '/home-improvements/$slug'
+    | '/home-improvements/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
+  ContactRoute: typeof ContactRoute
+  CookiesRoute: typeof CookiesRoute
+  EligibilityRoute: typeof EligibilityRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ResourcesRoute: typeof ResourcesRoute
+  TermsRoute: typeof TermsRoute
+  TheGrantRoute: typeof TheGrantRoute
+  HomeImprovementsSlugRoute: typeof HomeImprovementsSlugRoute
+  HomeImprovementsIndexRoute: typeof HomeImprovementsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +208,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eligibility': {
+      id: '/eligibility'
+      path: '/eligibility'
+      fullPath: '/eligibility'
+      preLoaderRoute: typeof EligibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/the-grant': {
+      id: '/the-grant'
+      path: '/the-grant'
+      fullPath: '/the-grant'
+      preLoaderRoute: typeof TheGrantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home-improvements/': {
+      id: '/home-improvements/'
+      path: '/home-improvements'
+      fullPath: '/home-improvements/'
+      preLoaderRoute: typeof HomeImprovementsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home-improvements/$slug': {
+      id: '/home-improvements/$slug'
+      path: '/home-improvements/$slug'
+      fullPath: '/home-improvements/$slug'
+      preLoaderRoute: typeof HomeImprovementsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
+  ContactRoute: ContactRoute,
+  CookiesRoute: CookiesRoute,
+  EligibilityRoute: EligibilityRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  PrivacyRoute: PrivacyRoute,
+  ResourcesRoute: ResourcesRoute,
+  TermsRoute: TermsRoute,
+  TheGrantRoute: TheGrantRoute,
+  HomeImprovementsSlugRoute: HomeImprovementsSlugRoute,
+  HomeImprovementsIndexRoute: HomeImprovementsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
