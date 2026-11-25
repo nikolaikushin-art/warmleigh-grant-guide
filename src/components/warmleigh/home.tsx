@@ -6,6 +6,8 @@ import victorian from '@/assets/victorian.asset.json';
 import semi from '@/assets/semi.asset.json';
 import { photo } from '@/lib/gallery';
 import { FinalCta } from './site-shell';
+import { EditorialSections, GrantComparison } from './editorial';
+import { homeExpansionSections } from '@/lib/grants-ledger';
 
 const coreMeasures = [
   { slug: 'loft-insulation', title: 'Building Fabric & Insulation', kicker: 'Roofs, walls & floors', text: 'Retain warmth properly with breathable insulation specified for traditional British masonry, lofts and suspended timber floors.', image: photo('home-measure-fabric'), alt: 'Breathable mineral-wool and wood-fibre loft insulation laid between aged English oak joists' },
@@ -163,6 +165,8 @@ export function HomePage() {
       </div>
     </section>
 
+    <GrantComparison />
+    <EditorialSections items={homeExpansionSections} heading="The British home, properly considered." />
     <FinalCta />
   </>;
 }
