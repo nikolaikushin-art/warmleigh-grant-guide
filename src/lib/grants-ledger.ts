@@ -12,7 +12,7 @@ export interface EditorialSectionItem {
   youPay?: string;
   grantValue?: string;
   eligibility?: string;
-  ctaTo?: '/eligibility' | '/the-grant' | '/home-improvements' | '/how-it-works' | '/contact' | '/resources';
+  ctaTo?: '/eligibility' | '/the-grant' | '/home-improvements' | '/home-improvements/heat-pumps' | '/how-it-works' | '/contact' | '/resources';
   ctaLabel?: string;
 }
 
