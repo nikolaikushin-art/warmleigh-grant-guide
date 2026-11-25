@@ -20,6 +20,8 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TheGrantRouteImport } from './routes/the-grant'
+import { Route as BriefingsIndexRouteImport } from './routes/briefings/index'
+import { Route as BriefingsIdRouteImport } from './routes/briefings/$id'
 import { Route as HomeImprovementsIndexRouteImport } from './routes/home-improvements/index'
 import { Route as HomeImprovementsSlugRouteImport } from './routes/home-improvements/$slug'
 
@@ -78,6 +80,16 @@ const TheGrantRoute = TheGrantRouteImport.update({
   path: '/the-grant',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BriefingsIndexRoute = BriefingsIndexRouteImport.update({
+  id: '/briefings/',
+  path: '/briefings/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BriefingsIdRoute = BriefingsIdRouteImport.update({
+  id: '/briefings/$id',
+  path: '/briefings/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HomeImprovementsIndexRoute = HomeImprovementsIndexRouteImport.update({
   id: '/home-improvements/',
   path: '/home-improvements/',
@@ -101,7 +113,9 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/terms': typeof TermsRoute
   '/the-grant': typeof TheGrantRoute
+  '/briefings/$id': typeof BriefingsIdRoute
   '/home-improvements/$slug': typeof HomeImprovementsSlugRoute
+  '/briefings/': typeof BriefingsIndexRoute
   '/home-improvements/': typeof HomeImprovementsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -116,7 +130,9 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/terms': typeof TermsRoute
   '/the-grant': typeof TheGrantRoute
+  '/briefings/$id': typeof BriefingsIdRoute
   '/home-improvements/$slug': typeof HomeImprovementsSlugRoute
+  '/briefings': typeof BriefingsIndexRoute
   '/home-improvements': typeof HomeImprovementsIndexRoute
 }
 export interface FileRoutesById {
@@ -132,7 +148,9 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/terms': typeof TermsRoute
   '/the-grant': typeof TheGrantRoute
+  '/briefings/$id': typeof BriefingsIdRoute
   '/home-improvements/$slug': typeof HomeImprovementsSlugRoute
+  '/briefings/': typeof BriefingsIndexRoute
   '/home-improvements/': typeof HomeImprovementsIndexRoute
 }
 export interface FileRouteTypes {
@@ -149,7 +167,9 @@ export interface FileRouteTypes {
     | '/resources'
     | '/terms'
     | '/the-grant'
+    | '/briefings/$id'
     | '/home-improvements/$slug'
+    | '/briefings/'
     | '/home-improvements/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -164,7 +184,9 @@ export interface FileRouteTypes {
     | '/resources'
     | '/terms'
     | '/the-grant'
+    | '/briefings/$id'
     | '/home-improvements/$slug'
+    | '/briefings'
     | '/home-improvements'
   id:
     | '__root__'
@@ -179,7 +201,9 @@ export interface FileRouteTypes {
     | '/resources'
     | '/terms'
     | '/the-grant'
+    | '/briefings/$id'
     | '/home-improvements/$slug'
+    | '/briefings/'
     | '/home-improvements/'
   fileRoutesById: FileRoutesById
 }
@@ -195,7 +219,9 @@ export interface RootRouteChildren {
   ResourcesRoute: typeof ResourcesRoute
   TermsRoute: typeof TermsRoute
   TheGrantRoute: typeof TheGrantRoute
+  BriefingsIdRoute: typeof BriefingsIdRoute
   HomeImprovementsSlugRoute: typeof HomeImprovementsSlugRoute
+  BriefingsIndexRoute: typeof BriefingsIndexRoute
   HomeImprovementsIndexRoute: typeof HomeImprovementsIndexRoute
 }
 
@@ -278,6 +304,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TheGrantRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/briefings/': {
+      id: '/briefings/'
+      path: '/briefings'
+      fullPath: '/briefings/'
+      preLoaderRoute: typeof BriefingsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/briefings/$id': {
+      id: '/briefings/$id'
+      path: '/briefings/$id'
+      fullPath: '/briefings/$id'
+      preLoaderRoute: typeof BriefingsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/home-improvements/': {
       id: '/home-improvements/'
       path: '/home-improvements'
@@ -307,7 +347,9 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesRoute: ResourcesRoute,
   TermsRoute: TermsRoute,
   TheGrantRoute: TheGrantRoute,
+  BriefingsIdRoute: BriefingsIdRoute,
   HomeImprovementsSlugRoute: HomeImprovementsSlugRoute,
+  BriefingsIndexRoute: BriefingsIndexRoute,
   HomeImprovementsIndexRoute: HomeImprovementsIndexRoute,
 }
 export const routeTree = rootRouteImport

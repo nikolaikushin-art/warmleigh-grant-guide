@@ -10,7 +10,7 @@ export function EditorialSections({ items, heading }: { items: EditorialSectionI
       <figure className="ed-fig"><img src={photo(s.img)} alt={s.alt} loading="lazy" /><figcaption>{s.caption}</figcaption></figure>
       <div className="ed-copy">
         <div className="ed-kicker"><span>{String(i + 1).padStart(2, '0')}</span>{s.kicker}</div>
-        <h3>{s.title}</h3>
+        <h3><Link to="/briefings/$id" params={{ id: s.id }}>{s.title}</Link></h3>
         <p>{s.summary}</p>
         <p className="ed-detail">{s.detail}</p>
         {(s.youPay || s.grantValue || s.eligibility) && <dl className="ed-facts">
@@ -18,7 +18,7 @@ export function EditorialSections({ items, heading }: { items: EditorialSectionI
           {s.grantValue && <div><dt>Government funding</dt><dd>{s.grantValue}</dd></div>}
           {s.eligibility && <div><dt>Eligibility</dt><dd>{s.eligibility}</dd></div>}
         </dl>}
-        {s.ctaTo && (s.ctaTo === '/home-improvements/heat-pumps' ? <Link to="/home-improvements/$slug" params={{ slug: 'heat-pumps' }} className="text-link">{s.ctaLabel ?? 'Find out more'} <ArrowRight size={14} /></Link> : <Link to={s.ctaTo} className="text-link">{s.ctaLabel ?? 'Find out more'} <ArrowRight size={14} /></Link>)}
+        <Link to="/briefings/$id" params={{ id: s.id }} className="text-link">Read the full briefing <ArrowRight size={14} /></Link>
       </div>
     </article>)}
   </section>;

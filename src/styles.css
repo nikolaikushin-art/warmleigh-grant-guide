@@ -69,3 +69,11 @@
 .cmp-table tbody th{font-family:var(--font-serif,serif);font-weight:600;min-width:13rem}
 .cmp-table td:nth-child(3){color:var(--primary);font-weight:600}
 @media(max-width:900px){.ed,.ed-spread{grid-template-columns:1fr;gap:1.5rem}.ed.flip .ed-fig{order:0}.ed-facts div{grid-template-columns:1fr;gap:.2rem}}
+.br-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem}
+.br-card{display:flex;flex-direction:column;gap:.6rem;border-top:1px solid var(--border);padding-top:1rem}
+.br-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.br-card h3{font-family:var(--font-serif,serif);font-size:1.35rem;line-height:1.2}
+.br-card:hover h3{color:var(--primary)}
+.br-pay{font-size:.85rem;color:var(--muted-foreground)}
+.ed-copy h3 a:hover{color:var(--primary)}
+@media(max-width:900px){.br-grid{grid-template-columns:1fr}}

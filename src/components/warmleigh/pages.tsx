@@ -8,6 +8,7 @@ import { EnquiryForm } from './enquiry-form';
 import { EligibilityChecker } from './eligibility-checker';
 import { FinalCta } from './site-shell';
 import { EditorialSections, GrantComparison } from './editorial';
+import { moreFor } from '@/lib/briefings-more';
 import { grantExpansionSections } from '@/lib/grants-ledger';
 import { improvementsExpansionSections, howExpansionSections, eligibilityExpansionSections, aboutExpansionSections, resourcesExpansionSections, contactExpansionSections } from '@/lib/editorial-sections';
 
@@ -26,7 +27,7 @@ export function GrantPage() {
     <section className="chapters container">{chapters.map(([img, h, t], i) => <article className="chapter" key={h}><div className="chapter-img">{P(img, h)}</div><div className="chapter-copy"><span className="chapter-no">Chapter {['I', 'II', 'III', 'IV'][i]}</span><h2>{h}</h2><p>{t}</p></div></article>)}</section>
     <section className="grant-strip">{[['grant-strip-1', 'Kentish red-brick Victorian terraced houses with slate roofs'], ['grant-strip-2', 'Traditional Cotswold honey-stone English cottage'], ['grant-strip-3', 'Restored Victorian bay-fronted semi-detached English house'], ['grant-strip-4', 'Warm English period hallway with timber floorboards and cast-iron radiator']].map(([n, alt]) => P(n!, alt!, '', n))}</section>
     <GrantComparison />
-    <EditorialSections items={grantExpansionSections} heading="Every grant, every payment, explained." />
+    <EditorialSections items={[...grantExpansionSections, ...moreFor('grant')]} heading="Every grant, every payment, explained." />
     <section className="section"><div className="container narrow"><h2>Questions households ask.</h2><Faqs /><Sources /></div></section>
     <FinalCta />
   </>;
@@ -37,7 +38,7 @@ export function ImprovementsIndex() {
   return <>
     <section className="mag-hero"><div className="mag-hero-copy container"><div className="eyebrow">Building fabric &amp; systems</div><h1>Thirteen measured ways to a warmer home.</h1><p>Every improvement begins with the construction in front of us — its masonry, roof structure, ventilation and heating demand.</p></div><div className="mag-hero-row">{[['imp-hero-1', 'Traditional British clay roof tile, Welsh slate, wood-fibre insulation and lime plaster samples'], ['imp-hero-2', 'Pitched English clay-tile and Welsh slate rooftops in morning mist'], ['imp-hero-3', 'Traditional English Flemish-bond handmade red brickwork with lime mortar'], ['imp-hero-4', 'Spotless English utility room with lagged copper heating pipework and insulated cylinder']].map(([n, alt]) => P(n!, alt!, '', n))}</div></section>
     <section className="mag-list container">{improvements.map((i, idx) => <Link key={i.slug} to="/home-improvements/$slug" params={{ slug: i.slug }} className={`mag-row ${idx % 2 ? 'flip' : ''}`}><div className="mag-row-img">{P(`imp-${i.slug}-0`, i.title)}</div><div className="mag-row-copy"><span className="mag-no">{String(idx + 1).padStart(2, '0')}</span><div className="card-kicker">{i.category}</div><h2>{i.title}</h2><p>{i.intro}</p><span className="text-link">Read the guide <ArrowRight size={14} /></span></div></Link>)}</section>
-    <EditorialSections items={improvementsExpansionSections} heading="Costs, construction types and what you pay." />
+    <EditorialSections items={[...improvementsExpansionSections, ...moreFor('imp')]} heading="Costs, construction types and what you pay." />
     <FinalCta />
   </>;
 }
@@ -78,7 +79,7 @@ export function ImprovementDetail({ slug }: { slug: string }) {
 
 /* ELIGIBILITY — split screen: checker + calm architectural plates */
 export function EligibilityPage() {
-  return <><section className="split-screen"><div className="split-form"><div className="eyebrow">Preliminary check</div><h1>Could your home qualify?</h1><p className="lead">Answer a handful of straightforward questions about your property and household. This check provides independent guidance only — formal decisions rest with your local authority.</p><EligibilityChecker /></div><div className="split-photos">{[['elig-doorway', 'Georgian townhouse front door painted deep burgundy'], ['elig-epc-study', 'Homeowner reviewing Energy Performance Certificate records beside a Georgian sash window'], ['elig-english-lane', 'Quiet English residential street of Victorian and Edwardian red-brick houses']].map(([n, alt]) => P(n!, alt!, '', n))}</div></section><GrantComparison /><EditorialSections items={eligibilityExpansionSections} heading="The criteria, in plain English." /></>;
+  return <><section className="split-screen"><div className="split-form"><div className="eyebrow">Preliminary check</div><h1>Could your home qualify?</h1><p className="lead">Answer a handful of straightforward questions about your property and household. This check provides independent guidance only — formal decisions rest with your local authority.</p><EligibilityChecker /></div><div className="split-photos">{[['elig-doorway', 'Georgian townhouse front door painted deep burgundy'], ['elig-epc-study', 'Homeowner reviewing Energy Performance Certificate records beside a Georgian sash window'], ['elig-english-lane', 'Quiet English residential street of Victorian and Edwardian red-brick houses']].map(([n, alt]) => P(n!, alt!, '', n))}</div></section><GrantComparison /><EditorialSections items={[...eligibilityExpansionSections, ...moreFor('elig')]} heading="The criteria, in plain English." /></>;
 }
 
 /* HOW IT WORKS — documentary five-stage timeline */
@@ -87,7 +88,7 @@ export function HowPage() {
   return <>
     <section className="how-hero"><div className="container"><div className="eyebrow">The process</div><h1>From initial enquiry<br />to a warmer winter.</h1></div>{P('how-4', 'Warm British Victorian sitting room at dusk with rain against the sash window', 'how-hero-img')}</section>
     <section className="timeline container">{stages.map((s, i) => <div className={`tl-step ${i % 2 ? 'flip' : ''}`} key={s.title}><div className="tl-img">{P(stagePhotos[i]!, s.title)}</div><div className="tl-dot">{i + 1}</div><div className="tl-copy"><span className="process-owner">{s.owner}</span><h2>{s.title}</h2><p>{s.text}</p></div></div>)}</section>
-    <EditorialSections items={howExpansionSections} heading="Inside each stage of the process." />
+    <EditorialSections items={[...howExpansionSections, ...moreFor('how')]} heading="Inside each stage of the process." />
     <FinalCta />
   </>;
 }
@@ -113,7 +114,7 @@ export function AboutPage() {
       </div>
     </section>
     <section className="quote-band"><img src={photo('home-kitchen-warm')} alt="Warm traditional English country kitchen" /><blockquote>“Sound advice is quiet, thorough and specific to the building in front of you.”<cite>— The WARMLEIGH standard</cite></blockquote></section>
-    <EditorialSections items={aboutExpansionSections} heading="How the practice works." />
+    <EditorialSections items={[...aboutExpansionSections, ...moreFor('about')]} heading="How the practice works." />
     <FinalCta />
   </>;
 }
@@ -125,12 +126,12 @@ export function ResourcesPage() {
   return <>
     <section className="journal-cover"><img src={photo('res-0')} alt="Tall Georgian bay window overlooking a misty English walled garden" /><div className="journal-cover-copy"><div className="eyebrow">The WARMLEIGH Journal</div><h1>{first!.title}</h1><p>{first!.summary}</p>{first!.sections.map(([h, t]) => <p key={h}><strong>{h}.</strong> {t}</p>)}</div></section>
     <section className="journal container">{rest.map((a, i) => <article key={a.slug} className={`j-item j-${i % 5}`}>{P(articlePhotos[i % articlePhotos.length]!, a.title)}<div className="card-kicker">{a.category}</div><h2>{a.title}</h2><p>{a.summary}</p><details><summary className="text-link">Read note</summary>{a.sections.map(([h, t]) => <p key={h}><strong>{h}.</strong> {t}</p>)}</details></article>)}</section>
-    <EditorialSections items={resourcesExpansionSections} heading="Further briefings from the practice." />
+    <EditorialSections items={[...resourcesExpansionSections, ...moreFor('res')]} heading="Further briefings from the practice." />
     <p className="small-note text-center pb-16">Guidance last checked {verified}.</p>
   </>;
 }
 
 /* CONTACT — correspondence desk + calm British letter-style enquiry */
 export function ContactPage() {
-  return <><section className="letter"><div className="letter-photo"><img src={photo('contact-desk')} alt="Georgian correspondence desk with cream stationery and brass desk lamp" /><div className="letter-card"><span>Write to the practice</span><a href="mailto:info@warmleigh.co.uk">info@warmleigh.co.uk</a><small>Personal replies within two working days</small></div></div><div className="letter-form"><div className="eyebrow">Correspondence</div><h1>Dear WARMLEIGH,</h1><p className="lead">Tell us briefly about your property and what you would like to understand. Every enquiry is read personally.</p><EnquiryForm /><div className="letter-thumbs">{P('contact-entrance', 'Georgian townhouse burgundy front door with brass letterbox and stone portico')}{P('contact-study', 'Quiet Georgian reception room with framed architectural prints and sash window')}</div></div></section><EditorialSections items={contactExpansionSections} heading="Before you write to us." /></>;
+  return <><section className="letter"><div className="letter-photo"><img src={photo('contact-desk')} alt="Georgian correspondence desk with cream stationery and brass desk lamp" /><div className="letter-card"><span>Write to the practice</span><a href="mailto:info@warmleigh.co.uk">info@warmleigh.co.uk</a><small>Personal replies within two working days</small></div></div><div className="letter-form"><div className="eyebrow">Correspondence</div><h1>Dear WARMLEIGH,</h1><p className="lead">Tell us briefly about your property and what you would like to understand. Every enquiry is read personally.</p><EnquiryForm /><div className="letter-thumbs">{P('contact-entrance', 'Georgian townhouse burgundy front door with brass letterbox and stone portico')}{P('contact-study', 'Quiet Georgian reception room with framed architectural prints and sash window')}</div></div></section><EditorialSections items={[...contactExpansionSections, ...moreFor('contact')]} heading="Before you write to us." /></>;
 }
