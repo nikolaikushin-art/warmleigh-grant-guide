@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "b5ce6293-9fa2-4a25-a225-7694f13b30a6",
-  "project_id": "c2c47faa-8c4d-426c-9eef-81f40a132a22",
-  "url": "/__l5e/assets-v1/b5ce6293-9fa2-4a25-a225-7694f13b30a6/grant-surveyor.jpg",
-  "r2_key": "a/v1/c2c47faa-8c4d-426c-9eef-81f40a132a22/b5ce6293-9fa2-4a25-a225-7694f13b30a6/grant-surveyor.jpg",
-  "original_filename": "grant-surveyor.jpg",
-  "size": 497369,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-24T17:54:58Z"
+  "created_at": "2026-11-24T17:54:58Z",
+  "original_filename": "grant-surveyor.jpg",
+  "project_id": "8645ab78-55bb-47b0-9513-ae46c63bb898",
+  "r2_key": "a/v1/8645ab78-55bb-47b0-9513-ae46c63bb898/b5ce6293-9fa2-4a25-a225-7694f13b30a6/grant-surveyor.jpg",
+  "size": 497369,
+  "url": "/__l5e/assets-v1/b5ce6293-9fa2-4a25-a225-7694f13b30a6/grant-surveyor.jpg",
+  "version": 1
 }

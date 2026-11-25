@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "1d236714-ff6c-4adf-9dab-9efa66d309d8",
-  "project_id": "c2c47faa-8c4d-426c-9eef-81f40a132a22",
-  "url": "/__l5e/assets-v1/1d236714-ff6c-4adf-9dab-9efa66d309d8/imp-heating-improvements-1.jpg",
-  "r2_key": "a/v1/c2c47faa-8c4d-426c-9eef-81f40a132a22/1d236714-ff6c-4adf-9dab-9efa66d309d8/imp-heating-improvements-1.jpg",
-  "original_filename": "imp-heating-improvements-1.jpg",
-  "size": 347410,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-24T17:56:42Z"
+  "created_at": "2026-11-24T17:56:42Z",
+  "original_filename": "imp-heating-improvements-1.jpg",
+  "project_id": "8645ab78-55bb-47b0-9513-ae46c63bb898",
+  "r2_key": "a/v1/8645ab78-55bb-47b0-9513-ae46c63bb898/1d236714-ff6c-4adf-9dab-9efa66d309d8/imp-heating-improvements-1.jpg",
+  "size": 347410,
+  "url": "/__l5e/assets-v1/1d236714-ff6c-4adf-9dab-9efa66d309d8/imp-heating-improvements-1.jpg",
+  "version": 1
 }

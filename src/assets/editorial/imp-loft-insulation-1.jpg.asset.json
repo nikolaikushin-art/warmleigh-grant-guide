@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "b58e7130-cba0-45d8-b538-05d4894f8a9e",
-  "project_id": "c2c47faa-8c4d-426c-9eef-81f40a132a22",
-  "url": "/__l5e/assets-v1/b58e7130-cba0-45d8-b538-05d4894f8a9e/imp-loft-insulation-1.jpg",
-  "r2_key": "a/v1/c2c47faa-8c4d-426c-9eef-81f40a132a22/b58e7130-cba0-45d8-b538-05d4894f8a9e/imp-loft-insulation-1.jpg",
-  "original_filename": "imp-loft-insulation-1.jpg",
-  "size": 531892,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-24T17:56:59Z"
+  "created_at": "2026-11-24T17:56:59Z",
+  "original_filename": "imp-loft-insulation-1.jpg",
+  "project_id": "8645ab78-55bb-47b0-9513-ae46c63bb898",
+  "r2_key": "a/v1/8645ab78-55bb-47b0-9513-ae46c63bb898/b58e7130-cba0-45d8-b538-05d4894f8a9e/imp-loft-insulation-1.jpg",
+  "size": 531892,
+  "url": "/__l5e/assets-v1/b58e7130-cba0-45d8-b538-05d4894f8a9e/imp-loft-insulation-1.jpg",
+  "version": 1
 }

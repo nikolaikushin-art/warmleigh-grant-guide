@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "bc37ad80-1e4e-4ff8-abc1-95f6d0b5f1eb",
-  "project_id": "c2c47faa-8c4d-426c-9eef-81f40a132a22",
-  "url": "/__l5e/assets-v1/bc37ad80-1e4e-4ff8-abc1-95f6d0b5f1eb/home-measure-heating.jpg",
-  "r2_key": "a/v1/c2c47faa-8c4d-426c-9eef-81f40a132a22/bc37ad80-1e4e-4ff8-abc1-95f6d0b5f1eb/home-measure-heating.jpg",
-  "original_filename": "home-measure-heating.jpg",
-  "size": 752858,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-24T18:21:43Z"
+  "created_at": "2026-11-24T18:21:43Z",
+  "original_filename": "home-measure-heating.jpg",
+  "project_id": "8645ab78-55bb-47b0-9513-ae46c63bb898",
+  "r2_key": "a/v1/8645ab78-55bb-47b0-9513-ae46c63bb898/bc37ad80-1e4e-4ff8-abc1-95f6d0b5f1eb/home-measure-heating.jpg",
+  "size": 752858,
+  "url": "/__l5e/assets-v1/bc37ad80-1e4e-4ff8-abc1-95f6d0b5f1eb/home-measure-heating.jpg",
+  "version": 1
 }
