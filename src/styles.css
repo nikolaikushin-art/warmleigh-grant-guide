@@ -57,15 +57,15 @@
 .ed-copy h3{font-family:var(--font-serif,serif);font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.15;margin-bottom:1rem}
 .ed-copy p{color:var(--muted-foreground);line-height:1.7;margin-bottom:.9rem}
 .ed-dossier .ed-copy{background:var(--secondary);padding:2.25rem}
-.ed-ledger{border-top:1px solid var(--border);margin:1.25rem 0}
-.ed-ledger div{display:grid;grid-template-columns:10rem 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--border)}
-.ed-ledger dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground)}
-.ed-ledger dd{margin:0;font-weight:600;color:var(--foreground)}
-.ed-ledger div:first-child dd{color:var(--primary);font-family:var(--font-serif,serif);font-size:1.15rem}
+.ed-facts{border-top:1px solid var(--border);margin:1.25rem 0}
+.ed-facts div{display:grid;grid-template-columns:10rem 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--border)}
+.ed-facts dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground)}
+.ed-facts dd{margin:0;font-weight:600;color:var(--foreground)}
+.ed-facts div:first-child dd{color:var(--primary);font-family:var(--font-serif,serif);font-size:1.15rem}
 .cmp-table{overflow-x:auto;margin:2rem 0 1rem;border-top:2px solid var(--primary)}
 .cmp-table table{width:100%;border-collapse:collapse;font-size:.92rem}
 .cmp-table th,.cmp-table td{text-align:left;padding:1rem;border-bottom:1px solid var(--border);vertical-align:top}
 .cmp-table thead th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground)}
 .cmp-table tbody th{font-family:var(--font-serif,serif);font-weight:600;min-width:13rem}
 .cmp-table td:nth-child(3){color:var(--primary);font-weight:600}
-@media(max-width:900px){.ed,.ed-spread{grid-template-columns:1fr;gap:1.5rem}.ed.flip .ed-fig{order:0}.ed-ledger div{grid-template-columns:1fr;gap:.2rem}}
+@media(max-width:900px){.ed,.ed-spread{grid-template-columns:1fr;gap:1.5rem}.ed.flip .ed-fig{order:0}.ed-facts div{grid-template-columns:1fr;gap:.2rem}}

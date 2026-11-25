@@ -13,7 +13,7 @@ export function EditorialSections({ items, heading }: { items: EditorialSectionI
         <h3>{s.title}</h3>
         <p>{s.summary}</p>
         <p className="ed-detail">{s.detail}</p>
-        {(s.youPay || s.grantValue || s.eligibility) && <dl className="ed-ledger">
+        {(s.youPay || s.grantValue || s.eligibility) && <dl className="ed-facts">
           {s.youPay && <div><dt>Household pays</dt><dd>{s.youPay}</dd></div>}
           {s.grantValue && <div><dt>Government funding</dt><dd>{s.grantValue}</dd></div>}
           {s.eligibility && <div><dt>Eligibility</dt><dd>{s.eligibility}</dd></div>}
