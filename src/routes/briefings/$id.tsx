@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { findBriefing, allBriefings } from '@/lib/all-briefings';
 import { photo } from '@/lib/gallery';
+import { briefingGuidance } from '@/lib/briefing-guidance';
 import { FinalCta } from '@/components/warmleigh/site-shell';
 export const Route = createFileRoute('/briefings/$id')({
   loader: ({ params }) => { const b = findBriefing(params.id); if (!b) throw notFound(); return { id: b.id }; },
@@ -13,6 +14,7 @@ export const Route = createFileRoute('/briefings/$id')({
 function BriefingPage() {
   const { id } = Route.useLoaderData();
   const b = findBriefing(id)!;
+  const guidance = briefingGuidance(b.group);
   const same = allBriefings.filter(x => x.group === b.group && x.id !== b.id);
   const related = (same.length >= 3 ? same : [...same, ...allBriefings.filter(x => x.id !== b.id && x.group !== b.group)]).slice(0, 3);
   return <>
@@ -21,12 +23,20 @@ function BriefingPage() {
       <div className="detail-prose">
         <div className="detail-part"><h2>{b.kicker}</h2><p>{b.summary}</p></div>
         <div className="detail-part"><h2>In detail</h2><p>{b.detail}</p></div>
-        <div className="detail-part"><h2>How WARMLEIGH helps</h2><p>We review your property and circumstances, explain which published route applies and help you prepare the documents your local authority or installer will ask for — independently, and without commission.</p></div>
-        <div className="notice">Figures are indicative. Final eligibility and funding are always confirmed by the scheme administrator after a qualified assessment.</div>
+        <section className="briefing-working-notes" aria-labelledby="working-notes-title">
+          <div className="eyebrow">Working notes</div>
+          <h2 id="working-notes-title">{guidance.notesTitle}</h2>
+          <div className="working-note-grid">{guidance.notes.map(note => <article key={note.title}><h3>{note.title}</h3><p>{note.text}</p></article>)}</div>
+        </section>
+        <section className="briefing-preparation" aria-labelledby="preparation-title">
+          <div><h2 id="preparation-title">{guidance.evidenceTitle}</h2><p>{guidance.evidenceIntro}</p></div>
+          <ul>{guidance.evidence.map(item => <li key={item}>{item}</li>)}</ul>
+        </section>
+        <div className="detail-part"><h2>How WARMLEIGH helps</h2><p>{guidance.adviserCopy}</p></div>
+        <div className="notice">Prices marked as typical or self-funded are illustrative market estimates, not quotations. Final eligibility, suitability and funding are always confirmed by the scheme administrator after a qualified assessment.</div>
         <Button asChild size="lg"><Link to="/eligibility">Check Your Eligibility <ArrowRight /></Link></Button>
       </div>
       <aside className="detail-aside">
-        <figure className="aside-plate"><img src={photo(b.img)} alt={b.alt} /><figcaption>{b.caption}</figcaption></figure>
         <div className="aside-spec"><div className="card-kicker">At a glance</div><h3>{b.kicker}</h3><dl>
           <div><dt>Household pays</dt><dd>{b.youPay ?? 'Depends on assessment'}</dd></div>
           <div><dt>Government funding</dt><dd>{b.grantValue ?? 'Confirmed by the administrator'}</dd></div>

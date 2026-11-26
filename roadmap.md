@@ -1,4 +1,5 @@
 # WARMLEIGH delivery
+- [ ] Expand every public page and give all 100 briefings distinct, relevant photography.
 - [ ] Establish brand system and architectural imagery.
 - [ ] Build full public website, improvement guides, resources and search.
 - [ ] Verify current grant guidance and eligibility rules.

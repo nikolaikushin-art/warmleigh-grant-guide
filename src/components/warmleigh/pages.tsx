@@ -14,6 +14,22 @@ import { improvementsExpansionSections, howExpansionSections, eligibilityExpansi
 
 const P = (n: string, alt: string, cls = '', key?: string) => <img key={key} src={photo(n)} alt={alt} loading="lazy" className={cls} />;
 
+const improvementCosts: Record<string, string> = {
+  'roof-insulation': '£2,500–£6,000',
+  'loft-insulation': '£900–£1,800',
+  'flat-roof-insulation': '£1,800–£4,500',
+  'pitched-roof-insulation': '£3,000–£6,000',
+  'wall-insulation': '£1,000–£14,000',
+  'cavity-wall-insulation': '£1,000–£2,500',
+  'internal-wall-insulation': '£8,000–£14,000',
+  'external-wall-insulation': '£10,000–£18,000',
+  'underfloor-insulation': '£1,500–£3,500',
+  'solar-panels': '£5,500–£8,500',
+  'solar-battery-storage': '£2,500–£4,500',
+  'heat-pumps': '£10,000–£14,500 before grants',
+  'heating-improvements': '£150–£2,500',
+};
+
 /* THE GRANT — full-bleed British market-town hero + four institutional chapters */
 export function GrantPage() {
   const chapters = [
@@ -65,21 +81,26 @@ export function ImprovementDetail({ slug }: { slug: string }) {
             <h3>{i.title}</h3>
             <dl>
               <div><dt>Discipline</dt><dd>{i.category}</dd></div>
+              <div><dt>Typical self-funded cost</dt><dd>{improvementCosts[i.slug] ?? 'Confirmed after survey'}</dd></div>
+              <div><dt>Eligible Local Grant outlay</dt><dd>£0 on approved works</dd></div>
+              {i.slug === 'heat-pumps' && <div><dt>Boiler Upgrade Scheme</dt><dd>£7,500 deducted by an MCS installer</dd></div>}
               <div><dt>Delivery framework</dt><dd>PAS 2035 / TrustMark{i.category !== 'Insulation' ? ' & MCS' : ''}</dd></div>
               <div><dt>Prerequisite</dt><dd>Qualified local authority retrofit assessment</dd></div>
             </dl>
+            <p className="small-note">Self-funded figures are indicative market ranges, not quotations. Approved funded works remain subject to survey and scheme rules.</p>
             <Link to="/the-grant" className="text-link">Read the Warm Homes: Local Grant briefing <ArrowRight size={13} /></Link>
           </div>
         </aside>
       </div>
     </section>
     <Link to="/home-improvements/$slug" params={{ slug: next.slug }} className="next-guide"><img src={photo(`imp-${next.slug}-0`)} alt={next.title} /><div><span>Next guide</span><h2>{next.title} <ArrowRight /></h2></div></Link>
+    <FinalCta />
   </>;
 }
 
 /* ELIGIBILITY — split screen: checker + calm architectural plates */
 export function EligibilityPage() {
-  return <><section className="split-screen"><div className="split-form"><div className="eyebrow">Preliminary check</div><h1>Could your home qualify?</h1><p className="lead">Answer a handful of straightforward questions about your property and household. This check provides independent guidance only — formal decisions rest with your local authority.</p><EligibilityChecker /></div><div className="split-photos">{[['elig-doorway', 'Georgian townhouse front door painted deep burgundy'], ['elig-epc-study', 'Homeowner reviewing Energy Performance Certificate records beside a Georgian sash window'], ['elig-english-lane', 'Quiet English residential street of Victorian and Edwardian red-brick houses']].map(([n, alt]) => P(n!, alt!, '', n))}</div></section><GrantComparison /><EditorialSections items={[...eligibilityExpansionSections, ...moreFor('elig')]} heading="The criteria, in plain English." /></>;
+  return <><section className="split-screen"><div className="split-form"><div className="eyebrow">Preliminary check</div><h1>Could your home qualify?</h1><p className="lead">Answer a handful of straightforward questions about your property and household. This check provides independent guidance only — formal decisions rest with your local authority.</p><EligibilityChecker /></div><div className="split-photos">{[['elig-doorway', 'Georgian townhouse front door painted deep burgundy'], ['elig-epc-study', 'Homeowner reviewing Energy Performance Certificate records beside a Georgian sash window'], ['elig-english-lane', 'Quiet English residential street of Victorian and Edwardian red-brick houses']].map(([n, alt]) => P(n!, alt!, '', n))}</div></section><GrantComparison /><EditorialSections items={[...eligibilityExpansionSections, ...moreFor('elig')]} heading="The criteria, in plain English." /><FinalCta /></>;
 }
 
 /* HOW IT WORKS — documentary five-stage timeline */
@@ -128,10 +149,11 @@ export function ResourcesPage() {
     <section className="journal container">{rest.map((a, i) => <article key={a.slug} className={`j-item j-${i % 5}`}>{P(articlePhotos[i % articlePhotos.length]!, a.title)}<div className="card-kicker">{a.category}</div><h2>{a.title}</h2><p>{a.summary}</p><details><summary className="text-link">Read note</summary>{a.sections.map(([h, t]) => <p key={h}><strong>{h}.</strong> {t}</p>)}</details></article>)}</section>
     <EditorialSections items={[...resourcesExpansionSections, ...moreFor('res')]} heading="Further briefings from the practice." />
     <p className="small-note text-center pb-16">Guidance last checked {verified}.</p>
+    <FinalCta />
   </>;
 }
 
 /* CONTACT — correspondence desk + calm British letter-style enquiry */
 export function ContactPage() {
-  return <><section className="letter"><div className="letter-photo"><img src={photo('contact-desk')} alt="Georgian correspondence desk with cream stationery and brass desk lamp" /><div className="letter-card"><span>Write to the practice</span><a href="mailto:info@warmleigh.co.uk">info@warmleigh.co.uk</a><small>Personal replies within two working days</small></div></div><div className="letter-form"><div className="eyebrow">Correspondence</div><h1>Dear WARMLEIGH,</h1><p className="lead">Tell us briefly about your property and what you would like to understand. Every enquiry is read personally.</p><EnquiryForm /><div className="letter-thumbs">{P('contact-entrance', 'Georgian townhouse burgundy front door with brass letterbox and stone portico')}{P('contact-study', 'Quiet Georgian reception room with framed architectural prints and sash window')}</div></div></section><EditorialSections items={[...contactExpansionSections, ...moreFor('contact')]} heading="Before you write to us." /></>;
+  return <><section className="letter"><div className="letter-photo"><img src={photo('contact-desk')} alt="Georgian correspondence desk with cream stationery and brass desk lamp" /><div className="letter-card"><span>Write to the practice</span><a href="mailto:info@warmleigh.co.uk">info@warmleigh.co.uk</a><small>Personal replies within two working days</small></div></div><div className="letter-form"><div className="eyebrow">Correspondence</div><h1>Dear WARMLEIGH,</h1><p className="lead">Tell us briefly about your property and what you would like to understand. Every enquiry is read personally.</p><EnquiryForm /><div className="letter-thumbs">{P('contact-entrance', 'Georgian townhouse burgundy front door with brass letterbox and stone portico')}{P('contact-study', 'Quiet Georgian reception room with framed architectural prints and sash window')}</div></div></section><EditorialSections items={[...contactExpansionSections, ...moreFor('contact')]} heading="Before you write to us." /><FinalCta /></>;
 }
