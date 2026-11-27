@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Public editorial items use a shared photo-led folio with feature bands, triptychs and paired spreads; this keeps overview pages consistent without repetitive alternating rows.
+- Improvement chapters live in a browser-safe content catalogue and join the existing briefing registry; this gives each chapter a standalone page through the established dynamic route.

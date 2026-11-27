@@ -1,27 +1,44 @@
 import { Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { photo } from '@/lib/gallery';
 import { ukGrantComparisonRows, type EditorialSectionItem } from '@/lib/grants-ledger';
 
 export function EditorialSections({ items, heading }: { items: EditorialSectionItem[]; heading?: string }) {
-  return <section className="ed-wrap">
-    {heading && <div className="container ed-heading"><div className="eyebrow">Further reading</div><h2>{heading}</h2></div>}
-    {items.map((s, i) => <article key={s.id} id={s.id} className={`ed ed-${s.layout} ${s.flip ? 'flip' : ''}`}>
-      <figure className="ed-fig"><img src={photo(s.img)} alt={s.alt} loading="lazy" /><figcaption>{s.caption}</figcaption></figure>
-      <div className="ed-copy">
-        <div className="ed-kicker"><span>{String(i + 1).padStart(2, '0')}</span>{s.kicker}</div>
-        <h3><Link to="/briefings/$id" params={{ id: s.id }}>{s.title}</Link></h3>
-        <p>{s.summary}</p>
-        <p className="ed-detail">{s.detail}</p>
-        {(s.youPay || s.grantValue || s.eligibility) && <dl className="ed-facts">
-          {s.youPay && <div><dt>Household pays</dt><dd>{s.youPay}</dd></div>}
-          {s.grantValue && <div><dt>Government funding</dt><dd>{s.grantValue}</dd></div>}
-          {s.eligibility && <div><dt>Eligibility</dt><dd>{s.eligibility}</dd></div>}
-        </dl>}
-        <Link to="/briefings/$id" params={{ id: s.id }} className="text-link">Read the full briefing <ArrowRight size={14} /></Link>
+  const groups: { style: 'feature' | 'triptych' | 'pair'; entries: EditorialSectionItem[] }[] = [];
+  for (let offset = 0; offset < items.length;) {
+    const style = groups.length % 3 === 0 ? 'feature' : groups.length % 3 === 1 ? 'triptych' : 'pair';
+    const count = style === 'feature' ? 1 : style === 'triptych' ? 3 : 2;
+    groups.push({ style, entries: items.slice(offset, offset + count) });
+    offset += count;
+  }
+  return <section className="folio" aria-label={heading ?? 'WARMLEIGH briefings'}>
+    {heading && <div className="container folio-heading"><div className="eyebrow">From the practice</div><h2>{heading}</h2></div>}
+    {groups.map((group, index) => <div key={group.entries[0]?.id ?? index} className={`folio-band folio-band-${group.style} ${index % 2 ? 'folio-band-muted' : ''}`}>
+      <div className={`container folio-group folio-${group.style}`}>
+        {group.entries.map(s => <article key={s.id} id={s.id} className="folio-entry">
+          <figure className="folio-photo"><img src={photo(s.img)} alt={s.alt} loading="lazy" /><figcaption>{s.caption}</figcaption></figure>
+          <div className="folio-story">
+            <div className="folio-kicker">{s.kicker}</div>
+            <h3><Link to="/briefings/$id" params={{ id: s.id }}>{s.title}</Link></h3>
+            <p className="folio-summary">{s.summary}</p>
+            <p className="folio-detail">{s.detail}</p>
+            <Button asChild variant={group.style === 'feature' ? 'light' : 'outline'} className="folio-link"><Link to="/briefings/$id" params={{ id: s.id }}>Read the full briefing <ArrowRight size={15} /></Link></Button>
+          </div>
+          <EditorialFacts item={s} />
+        </article>)}
       </div>
-    </article>)}
+    </div>)}
   </section>;
+}
+
+export function EditorialFacts({ item }: { item: EditorialSectionItem }) {
+  if (!item.youPay && !item.grantValue && !item.eligibility) return null;
+  return <dl className="folio-facts">
+    {item.youPay && <div><dt>Household pays</dt><dd>{item.youPay}</dd></div>}
+    {item.grantValue && <div><dt>Government funding</dt><dd>{item.grantValue}</dd></div>}
+    {item.eligibility && <div><dt>Eligibility</dt><dd>{item.eligibility}</dd></div>}
+  </dl>;
 }
 
 export function GrantComparison() {
