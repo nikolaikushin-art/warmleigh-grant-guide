@@ -11,6 +11,7 @@ import { EditorialSections, GrantComparison } from './editorial';
 import { moreFor } from '@/lib/briefings-more';
 import { grantExpansionSections } from '@/lib/grants-ledger';
 import { improvementsExpansionSections, howExpansionSections, eligibilityExpansionSections, aboutExpansionSections, resourcesExpansionSections, contactExpansionSections } from '@/lib/editorial-sections';
+import { chaptersFor } from '@/lib/improvement-chapters';
 
 const P = (n: string, alt: string, cls = '', key?: string) => <img key={key} src={photo(n)} alt={alt} loading="lazy" className={cls} />;
 
@@ -93,6 +94,7 @@ export function ImprovementDetail({ slug }: { slug: string }) {
         </aside>
       </div>
     </section>
+    <EditorialSections items={chaptersFor(i.slug)} heading={`${i.title}: the details that matter.`} />
     <Link to="/home-improvements/$slug" params={{ slug: next.slug }} className="next-guide"><img src={photo(`imp-${next.slug}-0`)} alt={next.title} /><div><span>Next guide</span><h2>{next.title} <ArrowRight /></h2></div></Link>
     <FinalCta />
   </>;

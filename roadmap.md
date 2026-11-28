@@ -1,6 +1,6 @@
 # WARMLEIGH delivery
-- [ ] Redesign public editorial sections from the supplied examples, with square edges and no sparse alternating rows.
-- [ ] Generate 50 topic-matched improvement photographs and add 50 rich sections with standalone pages.
+- [x] Redesign public editorial sections from the supplied examples, with square edges and no sparse alternating rows.
+- [x] Generate 50 topic-matched improvement photographs and add 50 rich sections with standalone pages.
 - [ ] Verify new photo layouts and standalone navigation on desktop and mobile.
 - [ ] Expand every public page and give all 100 briefings distinct, relevant photography.
 - [ ] Establish brand system and architectural imagery.

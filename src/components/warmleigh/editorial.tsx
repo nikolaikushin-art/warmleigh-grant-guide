@@ -4,14 +4,22 @@ import { Button } from '@/components/ui/button';
 import { photo } from '@/lib/gallery';
 import { ukGrantComparisonRows, type EditorialSectionItem } from '@/lib/grants-ledger';
 
-export function EditorialSections({ items, heading }: { items: EditorialSectionItem[]; heading?: string }) {
+export function groupEditorialItems(items: EditorialSectionItem[]) {
   const groups: { style: 'feature' | 'triptych' | 'pair'; entries: EditorialSectionItem[] }[] = [];
   for (let offset = 0; offset < items.length;) {
-    const style = groups.length % 3 === 0 ? 'feature' : groups.length % 3 === 1 ? 'triptych' : 'pair';
+    const remaining = items.length - offset;
+    let style: 'feature' | 'triptych' | 'pair' = groups.length % 3 === 0 ? 'feature' : groups.length % 3 === 1 ? 'triptych' : 'pair';
+    if (remaining === 1) style = 'feature';
+    if (remaining === 2) style = 'pair';
     const count = style === 'feature' ? 1 : style === 'triptych' ? 3 : 2;
     groups.push({ style, entries: items.slice(offset, offset + count) });
     offset += count;
   }
+  return groups;
+}
+
+export function EditorialSections({ items, heading }: { items: EditorialSectionItem[]; heading?: string }) {
+  const groups = groupEditorialItems(items);
   return <section className="folio" aria-label={heading ?? 'WARMLEIGH briefings'}>
     {heading && <div className="container folio-heading"><div className="eyebrow">From the practice</div><h2>{heading}</h2></div>}
     {groups.map((group, index) => <div key={group.entries[0]?.id ?? index} className={`folio-band folio-band-${group.style} ${index % 2 ? 'folio-band-muted' : ''}`}>

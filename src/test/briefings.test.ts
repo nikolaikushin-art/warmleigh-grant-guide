@@ -5,6 +5,7 @@ import { allBriefings } from '@/lib/all-briefings';
 import { moreSections } from '@/lib/briefings-more';
 import { improvementChapters, chaptersFor } from '@/lib/improvement-chapters';
 import { improvements } from '@/lib/warmleigh-content';
+import { groupEditorialItems } from '@/components/warmleigh/editorial';
 
 describe('briefing library', () => {
   it('contains 150 standalone briefings with unique image assignments', () => {
@@ -23,6 +24,12 @@ describe('briefing library', () => {
       expect(chapter.detail.length).toBeGreaterThan(100);
       expect(existsSync(resolve(process.cwd(), `src/assets/editorial/${chapter.img}.jpg.asset.json`))).toBe(true);
     }
+  });
+
+  it('uses complete editorial groups without empty columns', () => {
+    expect(groupEditorialItems(improvementChapters.slice(0, 3)).map(group => [group.style, group.entries.length])).toEqual([['feature', 1], ['pair', 2]]);
+    expect(groupEditorialItems(improvementChapters.slice(0, 4)).map(group => [group.style, group.entries.length])).toEqual([['feature', 1], ['triptych', 3]]);
+    expect(groupEditorialItems(improvementChapters.slice(0, 2)).map(group => [group.style, group.entries.length])).toEqual([['pair', 2]]);
   });
 
   it('provides a dedicated uploaded photograph for every one of the 50 latest briefings', () => {
