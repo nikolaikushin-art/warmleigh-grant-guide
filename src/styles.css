@@ -136,12 +136,12 @@
 .folio-triptych .folio-story{padding:25px 24px 20px;flex:1}
 .folio-triptych .folio-facts{margin:0 24px 24px}
 .folio-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
-.folio-pair .folio-entry{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto 1fr;border-top:2px solid var(--primary);background:var(--secondary)}
-.folio-pair .folio-photo{grid-row:1/3}
-.folio-pair .folio-photo img{height:100%;min-height:460px;aspect-ratio:auto}
-.folio-pair .folio-photo figcaption{padding:12px 18px}
-.folio-pair .folio-story{padding:30px 26px 20px}
-.folio-pair .folio-story h3{font-size:25px}
-.folio-pair .folio-facts{margin:0 26px 25px}
-@media(max-width:1050px){.folio-pair .folio-entry{grid-template-columns:1fr}.folio-pair .folio-photo{grid-row:auto}.folio-pair .folio-photo img{min-height:0;aspect-ratio:16/10}.folio-feature .folio-entry{grid-template-columns:minmax(0,1.1fr) minmax(310px,.9fr)}.folio-feature .folio-story{padding:36px 30px 26px}.folio-feature .folio-facts{padding:0 30px 32px}}
+.folio-pair .folio-entry{display:flex;flex-direction:column;border-top:2px solid var(--primary);background:var(--secondary)}
+.folio-pair .folio-photo img{aspect-ratio:3/2;height:auto}
+.folio-pair .folio-photo figcaption{padding:12px 26px 0}
+.folio-pair .folio-story{padding:28px 30px 18px;flex:1}
+.folio-pair .folio-story h3{font-size:26px}
+.folio-pair .folio-facts{margin:0 30px 28px}
+.folio-feature .folio-photo img{max-height:620px}
+@media(max-width:1050px){.folio-feature .folio-entry{grid-template-columns:minmax(0,1.1fr) minmax(310px,.9fr)}.folio-feature .folio-story{padding:36px 30px 26px}.folio-feature .folio-facts{padding:0 30px 32px}}
 @media(max-width:760px){.folio-heading{padding-top:55px;padding-bottom:30px}.folio-heading h2{font-size:29px}.folio-band{padding:45px 0}.folio-feature,.folio-triptych,.folio-pair,.folio-feature .folio-entry{grid-template-columns:1fr}.folio-feature .folio-photo,.folio-feature .folio-story,.folio-feature .folio-story:last-child,.folio-feature .folio-facts{grid-column:1;grid-row:auto}.folio-feature .folio-photo img{min-height:0;aspect-ratio:4/3}.folio-feature .folio-story{padding:32px 25px 24px}.folio-feature .folio-story h3{font-size:28px}.folio-feature .folio-facts{padding:0 25px 28px}.folio-pair .folio-story{padding:25px 22px 18px}.folio-facts>div{grid-template-columns:1fr;gap:4px}.folio-triptych .folio-story{padding:24px 22px 18px}}
