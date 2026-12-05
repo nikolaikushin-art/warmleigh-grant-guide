@@ -1,4 +1,5 @@
 # WARMLEIGH delivery
+- [ ] Generate 300 new topic-matched photographs (nx-376–nx-675), store the real files in photos/, and commit them for GitHub; allocate later.
 - [x] Redesign public editorial sections from the supplied examples, with square edges and no sparse alternating rows.
 - [x] Generate 50 topic-matched improvement photographs and add 50 rich sections with standalone pages.
 - [ ] Verify new photo layouts and standalone navigation on desktop and mobile.
